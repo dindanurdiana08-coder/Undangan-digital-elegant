@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="lock">
+
+<div id="cover">
+  <div class="half l"></div><div class="half r2"></div>
+  <div class="atas"><p>Wedding Invitation</p><h1 class="nama" data-k="pasangan"></h1></div>
+  <button id="open">Buka Undangan</button>
+  <div class="bawah"><p>Kepada Yth.<br><strong id="guest">Tamu Undangan</strong></p></div>
+</div>
+<div id="kelopak" aria-hidden="true"></div>
+
+<main>
+<section id="s1" class="bgD"><p class="arab r" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p class="r">Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</p></section>
+<section id="s2" class="bgA">
+  <p class="r">With Love</p>
+  <h1 class="r"><span class="nama" data-k="pasangan"></span></h1>
+  <div class="arch r"><div><img src="img/foto1.jpg" alt="Cincin pernikahan"></div></div>
+  <p class="r" data-k="tanggal"></p>
+</section>
+<section id="s3" class="bgF">
+  <h2 class="r">Mempelai Wanita</h2>
+  <div class="arch r"><div><img src="img/wanita.jpg" alt="Mempelai wanita"></div></div>
+  <h3 class="r"><span class="nama" data-k="wanita"></span></h3><p class="r kecil" data-k="ortuWanita"></p>
+</section>
+<section id="s4" class="bgF flip">
+  <h2 class="r">Mempelai Pria</h2>
+  <div class="arch r"><div><img src="img/pria.jpg" alt="Mempelai pria"></div></div>
+  <h3 class="r"><span class="nama" data-k="pria"></span></h3><p class="r kecil" data-k="ortuPria"></p>
+</section>
+<section id="s5" class="bgE"><p class="r"><strong>Assalamu’alaikum Warahmatullahi Wabarakatuh</strong></p>
+  <p class="r"><em>“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</em></p>
+  <p class="r">QS. Ar-Rum: 21</p></section>
+<section id="s6" class="bgC">
+  <h2 class="r">Menuju Hari Bahagia</h2>
+  <div class="count r"><div><b id="d">0</b>Hari</div><div><b id="h">0</b>Jam</div><div><b id="m">0</b>Menit</div><div><b id="s">0</b>Detik</div></div>
+  <p class="r" data-k="tanggal"></p>
+</section>
+<section id="s7" class="bgB">
+  <h2 class="r">Akad Nikah</h2>
+  <p class="r" data-k="tanggal"></p><p class="r" data-k="jamAkad"></p><p class="r" data-k="tempatAkad"></p>
+  <a class="btn r" data-map="tempatAkad" target="_blank" rel="noopener">Buka Peta</a>
+</section>
+<section id="s8" class="bgA flip">
+  <h2 class="r">Resepsi</h2>
+  <p class="r" data-k="tanggal"></p><p class="r" data-k="jamResepsi"></p><p class="r" data-k="tempatResepsi"></p>
+  <a class="btn r" data-map="tempatResepsi" target="_blank" rel="noopener">Buka Peta</a>
+</section>
+<section id="s9" class="bgB flip">
+  <h2 class="r">Wedding Gift</h2>
+  <p class="r">Ingin memberikan kado? Berikut kode QR untuk transfer</p>
+  <div class="qr r"><img src="qr-kamu.png" alt="Kode QR transfer" onerror="this.remove()"></div>
+  <p class="r" data-k="rekening"></p>
+  <button class="r" id="copy">Salin nomor rekening</button>
+</section>
+<section id="s10" class="bgE tinta2">
+  <h2 class="r">RSVP</h2>
+  <form id="rsvp" class="r">
+    <label for="nama">Nama</label><input id="nama" name="nama" required maxlength="60">
+    <label for="hadir">Konfirmasi Kehadiran</label><select id="hadir" name="hadir" required><option value="">Pilih</option><option>Hadir</option><option>Tidak Hadir</option></select>
+    <label for="jumlah">Jumlah Tamu</label><select id="jumlah" name="jumlah" required><option value="">Pilih</option><option>0</option><option>1</option><option>2</option></select>
+    <label for="pesan">Pesan (opsional)</label><textarea id="pesan" name="pesan" rows="3" maxlength="400"></textarea>
+    <button id="send">Kirim RSVP</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+<section id="s11" class="bgD tinta2">
+  <h2 class="r">Ucapan Tamu</h2>
+  <p class="r" id="total"></p>
+  <ul id="list" class="r"></ul>
+</section>
+<section id="s12" class="bgC flipy">
+  <h2 class="r">Terima Kasih</h2>
+  <div class="duo r"><img src="img/foto3.jpg" alt=""><img src="img/foto4.jpg" alt=""></div>
+  <p class="r kecil">Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
+  <h1 class="r"><span class="nama" data-k="pasangan"></span></h1>
+</section>
+</main>
+
+<audio id="audio" src="lagu.mp3" loop preload="auto"></audio>
+<button id="music" hidden aria-label="Jeda musik">❚❚</button>
+<script src="script.js"></script>
+</body>
+</html>
