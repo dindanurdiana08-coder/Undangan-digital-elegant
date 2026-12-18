@@ -1,5 +1,5 @@
 /* ===== GANTI DATA DI SINI ===== */
-const SUPABASE_URL = "https://lvczsovhyvxddvhwyn.supabase.co";
+const SUPABASE_URL = "https://ivczsovhvyxsddvdhwyn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3UwSY0lVXSM-4H96ASgSEg_zlGAeRkW";
 const TABLE_NAME = "ucapan";
 
