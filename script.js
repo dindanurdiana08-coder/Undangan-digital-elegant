@@ -74,7 +74,11 @@ async function loadUcapan() {
     .from(TABLE_NAME)
     .select('id, nama, hadir, jumlah, pesan, created_at')
     .order('created_at', { ascending: false });
-  if (error) { $('#total').textContent = 'Gagal memuat ucapan.'; console.error(error); return; }
+  if (error) {
+    $('#total').textContent = `Gagal memuat: ${error.message}`;
+    console.error(error);
+    return;
+  }
   ucapan = data || [];
   render();
 }
@@ -91,7 +95,7 @@ $('#rsvp').onsubmit = async e => {
   const f = e.target, st = $('#status'), btn = $('#send');
   const nama = $('#nama').value.trim();
   const hadir = $('#hadir').value;
-  const jumlah = Number($('#jumlah').value || 0);
+  const jumlah = Number($('#jumlah').value || 1);
   const pesan = $('#pesan').value.trim() || null;
 
   if (!nama) { st.textContent = 'Isi nama terlebih dahulu.'; return; }
@@ -102,7 +106,7 @@ $('#rsvp').onsubmit = async e => {
   btn.disabled = false;
 
   if (error) {
-    st.textContent = 'Gagal terkirim. Cek tabel & policy RLS di Supabase.';
+    st.textContent = `Gagal: ${error.message} (code: ${error.code || '-'})`;
     console.error(error);
     return;
   }
