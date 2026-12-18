@@ -1,24 +1,31 @@
 /* ===== GANTI DATA DI SINI ===== */
-const SUPABASE_URL = "https://ivczsovhvyxsddvdhwyn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3UwSY0lVXSM-4H96ASgSEg_zlGAeRkW";
-const TABLE_NAME = "ucapan";
-
+const SHEET_URL = ""; // tempel URL Web App Apps Script
 const DATA = {
-  pasangan:"Aisyah & Rizky",
-  wanita:"Laura Aisyah", ortuWanita:"Putri dari Bapak Ahmad & Ibu Siti",
-  pria:"Rizky Pratama", ortuPria:"Putra dari Bapak Hasan & Ibu Aminah",
+  pasangan:"Aisyah & Fadlan",
+  wanita:"Aisyah Putri", ortuWanita:"Putri dari Bapak Ahmad & Ibu Siti",
+  pria:"Fadlan Ramadhan", ortuPria:"Putra dari Bapak Hasan & Ibu Aminah",
   tanggal:"Minggu, 14 Februari 2027",
-  jamAkad:"08.00 – 10.00 WIB", tempatAkad:"Resto Bakor",
-  jamResepsi:"11.00 – 14.00 WIB", tempatResepsi:"Resto Bakor",
-  rekening:"Bank BCA 1234567890 a.n. Laura Aisyah"
+  jamAkad:"08.00 – 10.00 WIB", tempatAkad:"Masjid Agung Depok",
+  jamResepsi:"11.00 – 14.00 WIB", tempatResepsi:"Nama Gedung, Depok",
+  rekening:"Bank BCA 1234567890 a.n. Aisyah Putri"
 };
 const WAKTU_ACARA = "2027-02-14T08:00:00+07:00";
 
-const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+/* Apps Script (Extensions > Apps Script di Google Sheets), lalu
+   Deploy > Web app > Execute as: Me, Access: Anyone
+
+function doPost(e){
+  const d = JSON.parse(e.postData.contents);
+  const aman = v => /^[=+\-@]/.test(String(v)) ? "'" + v : v;
+  SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+    .appendRow([d.waktu, d.nama, d.hadir, d.jumlah, d.pesan].map(aman));
+  return ContentService.createTextOutput("ok");
+}
+*/
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 $$('[data-k]').forEach(e => e.textContent = DATA[e.dataset.k]);
-$$('[data-map]').forEach(a => a.href = 'https://maps.app.goo.gl/mcNgZ5GH5N3HjJ8q8?g_st=ic');
+$$('[data-map]').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(DATA[a.dataset.map]));
 const to = new URLSearchParams(location.search).get('to');
 if (to) { $('#guest').textContent = to; $('#nama').value = to; }
 
@@ -56,63 +63,36 @@ $('#copy').onclick = async e => {
   catch { e.target.textContent = 'Salin manual dari teks di atas'; }
 };
 
-// ucapan (Supabase)
+// ucapan
 let ucapan = [];
+try { ucapan = JSON.parse(localStorage.getItem('ucapan')) || []; } catch {}
 function render(){
-  const hadirCount = ucapan.filter(u => u.hadir === 'Hadir').length;
-  $('#total').textContent = `${ucapan.length} ucapan • ${hadirCount} konfirmasi hadir`;
-  $('#list').replaceChildren(...ucapan.filter(u => u.pesan && u.pesan.trim() !== '').map(u => {
+  $('#total').textContent = ucapan.length + ' ucapan';
+  $('#list').replaceChildren(...ucapan.map(u => {
     const li = document.createElement('li'), b = document.createElement('strong'), k = document.createElement('small'), p = document.createElement('p');
     b.textContent = u.nama; k.textContent = u.hadir; p.textContent = u.pesan;
     li.append(b, k, p); return li;
   }));
 }
-
-async function loadUcapan() {
-  if (!db) { $('#total').textContent = 'Library Supabase belum terpasang di index.html'; return; }
-  const { data, error } = await db
-    .from(TABLE_NAME)
-    .select('id, nama, hadir, jumlah, pesan, created_at')
-    .order('created_at', { ascending: false });
-  if (error) {
-    $('#total').textContent = `Gagal memuat: ${error.message}`;
-    console.error(error);
-    return;
-  }
-  ucapan = data || [];
-  render();
-}
-loadUcapan();
-
-if (db) {
-  db.channel(`public:${TABLE_NAME}`)
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: TABLE_NAME }, () => { loadUcapan(); })
-    .subscribe();
-}
+render();
 
 $('#rsvp').onsubmit = async e => {
   e.preventDefault();
   const f = e.target, st = $('#status'), btn = $('#send');
-  const nama = $('#nama').value.trim();
-  const hadir = $('#hadir').value;
-  const jumlah = Number($('#jumlah').value || 1);
-  const pesan = $('#pesan').value.trim() || null;
-
-  if (!nama) { st.textContent = 'Isi nama terlebih dahulu.'; return; }
-  if (!db) { st.textContent = 'Koneksi Supabase belum siap.'; return; }
-
+  const data = {...Object.fromEntries(new FormData(f)), waktu:new Date().toLocaleString('id-ID')};
+  data.nama = data.nama.trim(); data.pesan = data.pesan.trim();
+  if (!data.nama) { st.textContent = 'Isi nama terlebih dahulu.'; return; }
   btn.disabled = true; st.textContent = 'Mengirim…';
-  const { error } = await db.from(TABLE_NAME).insert([{ nama, hadir, jumlah, pesan }]);
-  btn.disabled = false;
-
-  if (error) {
-    st.textContent = `Gagal: ${error.message} (code: ${error.code || '-'})`;
-    console.error(error);
-    return;
+  try {
+    if (SHEET_URL) await fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});
+    ucapan.unshift(data); render();
+    try { localStorage.setItem('ucapan', JSON.stringify(ucapan)); } catch {}
+    st.textContent = SHEET_URL ? 'Terima kasih! RSVP kamu sudah terkirim.' : 'Tersimpan di perangkat ini saja (SHEET_URL belum diisi).';
+    f.reset();
+  } catch {
+    st.textContent = 'Gagal terkirim. Periksa koneksi lalu coba lagi.';
   }
-  st.textContent = 'Terima kasih! RSVP & ucapan kamu sudah terkirim.';
-  f.reset();
-  await loadUcapan();
+  btn.disabled = false;
 };
 
 // kelopak bunga berjatuhan pelan
