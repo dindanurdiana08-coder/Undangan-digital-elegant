@@ -7,7 +7,7 @@ const DATA = {
   tanggal:"Minggu, 14 Februari 2027",
   jamAkad:"08.00 – 10.00 WIB", tempatAkad:"Resto Bakor",
   jamResepsi:"11.00 – 14.00 WIB", tempatResepsi:"Resto Bakor",
-  rekening:"Bank BCA 1234567890 a.n. Aisyah Putri"
+  rekening:"Bank BCA 1234567890 a.n. Laura Aisyah"
 };
 const WAKTU_ACARA = "2027-02-14T08:00:00+07:00";
 
