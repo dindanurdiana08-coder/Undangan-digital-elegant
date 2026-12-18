@@ -1,4 +1,12 @@
 /* ===== GANTI DATA DI SINI ===== */
+/* ===== KONEKSI SUPABASE ===== */
+const SUPABASE_URL = "ivczsovhvyxsddvdhwyn";
+const SUPABASE_KEY = "sb_publishable_3UwSY0lVXSM-4H96ASgSEg_zlGAeRkW";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const SHEET_URL = ""; // tempel URL Web App Apps Script
 const DATA = {
   pasangan:"Aisyah & Fadlan",
