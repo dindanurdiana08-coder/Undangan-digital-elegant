@@ -2,11 +2,11 @@
 const SHEET_URL = ""; // tempel URL Web App Apps Script
 const DATA = {
   pasangan:"Aisyah & Fadlan",
-  wanita:"Aisyah Putri", ortuWanita:"Putri dari Bapak Ahmad & Ibu Siti",
-  pria:"Fadlan Ramadhan", ortuPria:"Putra dari Bapak Hasan & Ibu Aminah",
+  wanita:"Laura Aisyah", ortuWanita:"Putri dari Bapak Ahmad & Ibu Siti",
+  pria:"Rizky Pratama", ortuPria:"Putra dari Bapak Hasan & Ibu Aminah",
   tanggal:"Minggu, 14 Februari 2027",
-  jamAkad:"08.00 – 10.00 WIB", tempatAkad:"Masjid Agung Depok",
-  jamResepsi:"11.00 – 14.00 WIB", tempatResepsi:"Nama Gedung, Depok",
+  jamAkad:"08.00 – 10.00 WIB", tempatAkad:"Resto Bakor",
+  jamResepsi:"11.00 – 14.00 WIB", tempatResepsi:"Resto Bakor",
   rekening:"Bank BCA 1234567890 a.n. Aisyah Putri"
 };
 const WAKTU_ACARA = "2027-02-14T08:00:00+07:00";
@@ -25,7 +25,7 @@ function doPost(e){
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 $$('[data-k]').forEach(e => e.textContent = DATA[e.dataset.k]);
-$$('[data-map]').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(DATA[a.dataset.map]));
+$$('[data-map]').forEach(a => a.href = 'https://maps.app.goo.gl/mcNgZ5GH5N3HjJ8q8?g_st=ic' + encodeURIComponent(DATA[a.dataset.map]));
 const to = new URLSearchParams(location.search).get('to');
 if (to) { $('#guest').textContent = to; $('#nama').value = to; }
 
