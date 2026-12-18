@@ -1,7 +1,7 @@
 /* ===== GANTI DATA DI SINI ===== */
 const SHEET_URL = ""; // tempel URL Web App Apps Script
 const DATA = {
-  pasangan:"Aisyah & Fadlan",
+  pasangan:"Aisyah & Rizky",
   wanita:"Laura Aisyah", ortuWanita:"Putri dari Bapak Ahmad & Ibu Siti",
   pria:"Rizky Pratama", ortuPria:"Putra dari Bapak Hasan & Ibu Aminah",
   tanggal:"Minggu, 14 Februari 2027",
