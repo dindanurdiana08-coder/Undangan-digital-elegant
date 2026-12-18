@@ -88,5 +88,35 @@
 <audio id="audio" src="lagu.mp3" loop preload="auto"></audio>
 <button id="music" hidden aria-label="Jeda musik">❚❚</button>
 <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supa = window.supabase.createClient("https://lvczsovhyvxddvhwyn.supabase.co", "sb_publishable_3UwSY0lVXSM-4H96ASgSEg_zlGAeRkW");
+const listEl = document.getElementById("list");
+const totalEl = document.getElementById("total");
+const statusEl = document.getElementById("status");
+
+async function loadUcapan(){
+  const { data } = await supa.from("ucapan").select("*").order("created_at", {ascending:false});
+  if(!data) return;
+  totalEl.textContent = data.length + " ucapan";
+  listEl.innerHTML = data.map(u => `<li style="background:#fff;padding:12px;border-radius:12px;margin-bottom:10px;text-align:left"><b>${u.nama}</b> - ${u.pesan.split(" | ")[0]}<br><span>${u.pesan.split(" | ").slice(1).join(" | ") || ""}</span></li>`).join("");
+}
+
+document.getElementById("rsvp").addEventListener("submit", async function(e){
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const nama = document.getElementById("nama").value;
+  const hadir = document.getElementById("hadir").value;
+  const jumlah = document.getElementById("jumlah").value;
+  const pesan = document.getElementById("pesan").value;
+  if(!nama) return alert("Isi nama dulu ya!");
+  statusEl.textContent = "Mengirim...";
+  const pesanGabung = hadir + " | " + jumlah + " Tamu | " + pesan;
+  const { error } = await supa.from("ucapan").insert([{nama: nama, pesan: pesanGabung}]);
+  if(error){ statusEl.textContent = "Gagal: " + error.message; }
+  else { statusEl.textContent = "Ucapan terkirim! Terima kasih ❤️"; document.getElementById("pesan").value=""; loadUcapan(); }
+});
+loadUcapan();
+</script>
 </body>
 </html>
